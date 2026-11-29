@@ -1,0 +1,118 @@
+# WRAITH
+
+Web content discovery (DirBuster style) for **authorized** security testing.
+It requests each path in a wordlist and shows the ones that exist.
+
+**Only scan systems you own or have written permission to test.**
+
+## Install
+
+Needs Python 3.10 or newer.
+
+```sh
+git clone https://github.com/cyberraavan/WRAITH.git
+cd WRAITH
+pip install -r requirements.txt
+```
+
+On Kali, use a virtual environment:
+
+```sh
+git clone https://github.com/cyberraavan/WRAITH.git && cd WRAITH
+python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
+./venv/bin/python wraith.py https://example.com/
+```
+
+## Wordlists
+
+The lists come with the repository, so you can scan right after cloning.
+`wordlists/<part>.txt` holds each part, `wraith-wordlist.txt` combines them with a
+heading per part, and `wordlists/manifest.json` records each source URL, SHA-256
+and entry count. To update them from their sources:
+
+```sh
+python fetch_wordlists.py
+```
+
+| Part | What it looks for | Runs by default |
+|---|---|---|
+| `critical` | commonly leaked files and quick wins | yes |
+| `secrets` | environment files, keys, config, version control | yes |
+| `backups` | backups, database dumps, logs | yes |
+| `admin` | login and admin pages | yes |
+| `api` | API, Swagger and GraphQL paths | yes |
+| `common` | common web paths | yes |
+| `php` | PHP, phpMyAdmin, PHPUnit, Laravel, Symfony | no |
+| `wordpress` | WordPress | no |
+| `java` | Java, Spring, Tomcat, WebLogic | no |
+| `dotnet` | ASP.NET and IIS | no |
+| `servers` | Apache, nginx, AWS, Docker, Kubernetes | no |
+| `directories` | large directory list (raft medium) | no |
+| `files` | large file list (raft medium) | no |
+
+Sources:
+[SecLists](https://github.com/danielmiessler/SecLists),
+[dirsearch](https://github.com/maurosoria/dirsearch),
+[fuzz.txt](https://github.com/Bo0oM/fuzz.txt),
+[FuzzDB](https://github.com/fuzzdb-project/fuzzdb),
+[OneListForAll](https://github.com/six2dez/OneListForAll),
+[bruteforce-lists](https://github.com/random-robbie/bruteforce-lists),
+[leaky-paths](https://github.com/ayoubfathi/leaky-paths).
+See [CREDITS.md](CREDITS.md).
+
+The fetcher drops full URLs, query strings, placeholders, and path traversal
+payloads. It does **not** remove paths with names like `shutdown`, `delete` or
+`logout`. WRAITH only sends GET requests, but a badly built application can act
+on a GET, so take care on production systems.
+
+## Parallel workers
+
+Each selected part is its own queue. Every worker has a home part, so all parts
+progress at the same time. A worker whose part is finished helps with the part
+that has the most left. A path in several selected parts is requested once.
+There is always at least one worker per part.
+
+**`-r` sets the real speed limit.** It is shared by all workers. More workers
+only help when the server responds too slowly for the current ones to reach that
+rate. Raise `-r` only as far as your rules of engagement and the target allow.
+
+## Usage
+
+```sh
+python wraith.py https://target/                     # the default parts
+python wraith.py https://target/ -p critical,secrets # chosen parts
+python wraith.py https://target/ -p all -c 50 -r 100 # everything, faster
+python wraith.py https://target/ -w big.txt          # your own wordlist
+python wraith.py https://target/ -x php,txt,bak      # also try extensions
+python wraith.py https://target/ -d 2                # recurse 2 levels
+python wraith.py https://target/ -o results.json     # save results
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `-p` | default parts | part names, or `all` |
+| `-w` | none | your own list, repeatable (replaces the default parts) |
+| `-x` | none | extensions to add to each word |
+| `-c` | 20 | parallel workers |
+| `-r` | 20 | maximum requests per second |
+| `-d` | 0 | recursion depth |
+| `-s` | `200-299,301,302,307,308,401,403,405,500` | status codes to show |
+| `-t` | 10 | timeout in seconds |
+| `-o` | none | JSON output file |
+| `-k` | off | skip TLS certificate verification |
+| `--authorized` | off | skip the confirmation prompt |
+
+If no parts are present, the small `wordlists/starter.txt` list is used.
+
+## Behaviour
+
+- **Fake 404 filtering.** Before each directory, it requests random names. Results
+  that look like those responses are hidden. A real page that looks the same as
+  the error page is hidden too, and pages that change a lot between requests can
+  still get through.
+- **Redirects** are shown but never followed. Recursion happens when a path
+  redirects to itself with a trailing `/`, or when a wordlist entry ending in `/`
+  is found.
+- **Rate limits.** On HTTP 429 it pauses and retries, and tells you how many
+  paths could not be checked.
+- It stops after repeated failures in a row (25, or twice the worker count if higher).

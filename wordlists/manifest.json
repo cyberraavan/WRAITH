@@ -1,0 +1,348 @@
+{
+  "parts": {
+    "critical": {
+      "entries": 7489,
+      "default": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Bo0oM/fuzz.txt/master/fuzz.txt",
+          "sha256": "8c4b1861ac7b0cfc975e8d9a0eeeb715a0fe5c9b96127b397d02bcff3d0cd2b5",
+          "added": 5333
+        },
+        {
+          "url": "https://raw.githubusercontent.com/ayoubfathi/leaky-paths/main/leaky-paths.txt",
+          "sha256": "958e9e04cdf9de15868cc019b70c77d928570f50ce2733f79ed5859ca008cf90",
+          "added": 1717
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/quickhits.txt",
+          "sha256": "215bacfe96db21647fd18a762be51047901b16adb86a25d4a82c7c0dcd0c39ed",
+          "added": 439
+        }
+      ]
+    },
+    "secrets": {
+      "entries": 2121,
+      "default": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/random-robbie/bruteforce-lists/master/env.txt",
+          "sha256": "f980d4b6c3b0ccaf82e33cab34bbf09bfc02c974cfc86b384d1c112791daa3d5",
+          "added": 1121
+        },
+        {
+          "url": "https://raw.githubusercontent.com/random-robbie/bruteforce-lists/master/git_config.txt",
+          "sha256": "21e601f706651450c0c5c5cee4bbbd4a3d60e681475b51313c1c37b144f2d4b7",
+          "added": 49
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/vcs.txt",
+          "sha256": "87efffe7639f12b50c7ebfd47f96d81b102acb3c11a6d4607843d1aef11a613a",
+          "added": 96
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/keys.txt",
+          "sha256": "8465b61c78ab2de0816e5728917e8e54d7ac30528c4d9e36fccbbe2886988e10",
+          "added": 22
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/conf.txt",
+          "sha256": "090d18bb77c5966bfe839a18e49dd24274a40764438b1c0054e20aeceaecacb8",
+          "added": 833
+        }
+      ]
+    },
+    "backups": {
+      "entries": 2773,
+      "default": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/backups.txt",
+          "sha256": "d5ae111a00625bb62a27f99438bb347cc9d1f139a510dc46110a0ed91ae3bb3b",
+          "added": 108
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/db.txt",
+          "sha256": "3ade58b9f979f831e2d0843bd7d57561940bec11d9b7032c9a16026955a3e566",
+          "added": 127
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/logs.txt",
+          "sha256": "da5ab3bf7ca882312776f21d5c4f0cd4b07f868bb3a05fcf0a81f13ebdcb1e7a",
+          "added": 199
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Common-DB-Backups.txt",
+          "sha256": "73b188a88f7515874bfadb25c2d20afc6328f0a38b073d7258498aaca598b778",
+          "added": 309
+        },
+        {
+          "url": "https://raw.githubusercontent.com/six2dez/OneListForAll/main/dict/db_backups_short.txt",
+          "sha256": "d38bf7bd4e85faf48e13722fb35451c29275811f18233319b8b78eb8a86fb896",
+          "added": 3
+        },
+        {
+          "url": "https://raw.githubusercontent.com/six2dez/OneListForAll/main/dict/log_short.txt",
+          "sha256": "38bbc7c857f3078c52ba2381815a65ebb4d57bd8affffa2ef6bbda9602ba5622",
+          "added": 2027
+        }
+      ]
+    },
+    "admin": {
+      "entries": 122,
+      "default": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Logins.fuzz.txt",
+          "sha256": "37b734efb45938c0fd10277a107ce4d5d9cf1e5d8f967013cd4d61b53b23c7ea",
+          "added": 83
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fuzzdb-project/fuzzdb/master/discovery/predictable-filepaths/login-file-locations/Logins.txt",
+          "sha256": "9539bc4389ee403aeb95a3ff5e9e06ac91b5ca5a0e2607a1096817228c757fb8",
+          "added": 21
+        },
+        {
+          "url": "https://raw.githubusercontent.com/six2dez/OneListForAll/main/dict/logins_short.txt",
+          "sha256": "c587df32d45668d1655596bf2192ccb19b30800fb8b39713bfbe60b051e12a65",
+          "added": 18
+        }
+      ]
+    },
+    "api": {
+      "entries": 12213,
+      "default": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/api/api-endpoints.txt",
+          "sha256": "7860e451bec345a022018a4f76c820d2e7e130df480e31b80dc35dda06762a46",
+          "added": 295
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/common-api-endpoints-mazen160.txt",
+          "sha256": "cd774e12b54e075ac7c34b95b9f2ad908461e0ae43c57fc82976020575adb059",
+          "added": 172
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Service-Specific/Swagger.txt",
+          "sha256": "d82654023cb5acca24dadb0aa30cee96fb4245f7c7a45313eeef580083c33be6",
+          "added": 3879
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/graphql.txt",
+          "sha256": "38db856024fd1cd858ad9e695c443e09038d2e29737eedc321749d92fdf4accd",
+          "added": 96
+        },
+        {
+          "url": "https://raw.githubusercontent.com/random-robbie/bruteforce-lists/master/swagger.txt",
+          "sha256": "2576e0d596b052dd2342e0d15f72cc7495f61f7035c387c3b019c62a42e3720f",
+          "added": 171
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/api/api-seen-in-wild.txt",
+          "sha256": "6a99a4ad2a774c61298deab5c158e7847da06c387ad8c2c2aaf2022ff2fcf861",
+          "added": 7600
+        }
+      ]
+    },
+    "common": {
+      "entries": 10263,
+      "default": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/common.txt",
+          "sha256": "47fb86ca6fb3f97e5491161581900d6d99851fb16764eacddf16aa85617c956a",
+          "added": 4744
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/common.txt",
+          "sha256": "96cd0ede33be337cb330e69922333d9702315407a60d73bf26cf1ad19e073dcd",
+          "added": 5519
+        }
+      ]
+    },
+    "php": {
+      "entries": 11174,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Programming-Language-Specific/Common-PHP-Filenames.txt",
+          "sha256": "90cf2de493bcd6ecbee8d693dc869047468bbd6a3ab96df9bce705bb99b82817",
+          "added": 5163
+        },
+        {
+          "url": "https://raw.githubusercontent.com/random-robbie/bruteforce-lists/master/phpunit.txt",
+          "sha256": "ae2e8f5a2b21e05f777ac253c525819e94ad1bcf019396f06a8dced21262a17b",
+          "added": 623
+        },
+        {
+          "url": "https://raw.githubusercontent.com/random-robbie/bruteforce-lists/master/phpmyadmin.txt",
+          "sha256": "e028d05008be75b4b123e1f2444ec319418615ffba9737dd6fe32b413028141f",
+          "added": 198
+        },
+        {
+          "url": "https://raw.githubusercontent.com/six2dez/OneListForAll/main/dict/php_myadmin_short.txt",
+          "sha256": "d75007d372289d14159b9e71287375fe44bd7a4c507d5b3b9b7e01b046d7c518",
+          "added": 5156
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/php/laravel.txt",
+          "sha256": "6c7ee7c921c8b09f7d9ab0af244682a5be1c76a2b1735e62c4a8074fe9b4d861",
+          "added": 22
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/php/symfony.txt",
+          "sha256": "0ab60da572e92a1f600040c99c9eac28b69f68ddc72fd32f5398a24251f0c8e0",
+          "added": 12
+        }
+      ]
+    },
+    "wordpress": {
+      "entries": 2013,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/php/wordpress.txt",
+          "sha256": "4a27223729842976ca11f9213ab5802c90d33bcf6200eb8704373b1559bcdcb1",
+          "added": 19
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/CMS/wordpress.fuzz.txt",
+          "sha256": "b92f2deee180d1b63ccbaca9e7867d6991443d23b37d7016741d69db5153748a",
+          "added": 1560
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fuzzdb-project/fuzzdb/master/discovery/predictable-filepaths/cms/wp_plugins_top225.txt",
+          "sha256": "74633e05263a9aa0ad8f6c938df07b071105fe2ff668c0c5374615a574311d7d",
+          "added": 195
+        },
+        {
+          "url": "https://raw.githubusercontent.com/random-robbie/bruteforce-lists/master/wordpress-random.txt",
+          "sha256": "31325eca45de4a0ecdd2a68582f629b1acc7d7a5e9f778723e6f884f8f85d6ff",
+          "added": 239
+        }
+      ]
+    },
+    "java": {
+      "entries": 706,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Programming-Language-Specific/Java-Spring-Boot.txt",
+          "sha256": "7f2a12a66ef8c71e1e1c13cea7522f72b31c2ccd60152c8366e4ac27d6f2a7bc",
+          "added": 202
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Web-Servers/Apache-Tomcat.txt",
+          "sha256": "712043df55e6fd39dd243709e8e8ab5d1d9cb14a75cbe891a5631465b5e612cf",
+          "added": 130
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Service-Specific/Oracle-WebLogic.txt",
+          "sha256": "2c5c914546b8912264d89ad78c8ec34ad87c81b45dd078552fda62f3ec5cfe97",
+          "added": 362
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/java/jsp.txt",
+          "sha256": "065e414e26c6b46aef358558eb3f2256f684f5a351af014f07a42aff30503656",
+          "added": 4
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/java/spring.txt",
+          "sha256": "2e35bad00f80d3f61c097394cdb2e061faeb3687ae3e8f17cc8ec13169e9212c",
+          "added": 8
+        }
+      ]
+    },
+    "dotnet": {
+      "entries": 275,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Web-Servers/IIS.txt",
+          "sha256": "41b6a19004a9e95c555edeab2c62f1ee2fb5aa797b976026c962bda2cb3d2d61",
+          "added": 190
+        },
+        {
+          "url": "https://raw.githubusercontent.com/fuzzdb-project/fuzzdb/master/discovery/predictable-filepaths/webservers-appservers/IIS.txt",
+          "sha256": "0dc53a0269a751879bc9587d5b1408da58c80c20070534235ab71244db82ed73",
+          "added": 2
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/dotnet/aspx.txt",
+          "sha256": "fe6c03fa622f8b98fa6e6c3c5d8cade7d3214f5b9f0a0fb1dbe2e19998489243",
+          "added": 15
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/dotnet/core.txt",
+          "sha256": "0644ca42e36d10d11511fdd4852b0b6c0e29da8bcb4b5e0484393e5da442a4e4",
+          "added": 9
+        },
+        {
+          "url": "https://raw.githubusercontent.com/random-robbie/bruteforce-lists/master/webconfig.txt",
+          "sha256": "9d0ed8f81b74f5be0bcfecb9ce4a093fd27a132714bc2bd5397f3ab89e89accf",
+          "added": 59
+        }
+      ]
+    },
+    "servers": {
+      "entries": 16524,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Web-Servers/Apache.txt",
+          "sha256": "613566f5baec02775c44f479e7db2ffb51e783123cdd803f9a7105af6ad95b28",
+          "added": 8527
+        },
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/Web-Servers/nginx.txt",
+          "sha256": "c8493f5bfd78b62b01467d922728eba92f0ee3a6246fab8602c7193bfd640bf7",
+          "added": 53
+        },
+        {
+          "url": "https://raw.githubusercontent.com/six2dez/OneListForAll/main/dict/apache_short.txt",
+          "sha256": "0a624e1e5970a61003930f8d446027aa84966eb2b6b865bf9787808231396a9d",
+          "added": 7917
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/infra/aws.txt",
+          "sha256": "1d9e42d0d856f01e8c5a5dcfdc016e81e78e35fc3b742d6d015fd98fcb962e77",
+          "added": 11
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/infra/docker.txt",
+          "sha256": "7d5e7e69339d1bfdc06a2bd37a9f67ef936dc1448fa927bfc11b1444a42e98f3",
+          "added": 6
+        },
+        {
+          "url": "https://raw.githubusercontent.com/maurosoria/dirsearch/master/db/categories/infra/k8s.txt",
+          "sha256": "dd6501840184f9cb0143bf93705628c7688642be71b970057cfeaa5366f80105",
+          "added": 10
+        }
+      ]
+    },
+    "directories": {
+      "entries": 29974,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/raft-medium-directories.txt",
+          "sha256": "a9626959f818d9e198259665c5a88053b7b061c538f46da215d172bcba305fe9",
+          "added": 29974
+        }
+      ]
+    },
+    "files": {
+      "entries": 17127,
+      "default": false,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/danielmiessler/SecLists/master/Discovery/Web-Content/raft-medium-files.txt",
+          "sha256": "0a0ae977d8227256d4c4f3a2b96ddbe620c37bba861fe3d28eb529e1aa929e14",
+          "added": 17127
+        }
+      ]
+    }
+  },
+  "failed": []
+}
