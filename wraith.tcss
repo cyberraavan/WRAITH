@@ -71,11 +71,11 @@ Center {
 }
 
 #parts {
-    width: 28;
+    width: 30;
 }
 
 #rate {
-    width: 28;
+    width: 30;
     margin-left: 2;
 }
 
@@ -98,20 +98,40 @@ Input > .input--cursor {
     color: #000000;
 }
 
-Select {
+/* Select's own box (height: auto) just wraps SelectCurrent, which draws the
+   actual visible border + text; styling goes on SelectCurrent, not Select -
+   giving Select its own border/height too double-borders and starves
+   SelectCurrent of the row it needs for its label. */
+SelectCurrent {
     background: #000000;
     border: tall #2c4356;
     color: #9fd8ff;
-    height: 3;
 }
 
-Select > SelectCurrent {
-    height: 1;
+SelectCurrent:focus {
+    border: tall #ff4d6d;
 }
 
-Select SelectOverlay {
+SelectCurrent Static#label {
+    color: #9fd8ff;
+}
+
+SelectCurrent .arrow {
+    color: #5a86a8;
+}
+
+Select.-expanded SelectCurrent {
+    border: tall #ff4d6d;
+}
+
+SelectOverlay {
     border: tall #2c4356;
     background: #05070a;
+    color: #9fd8ff;
+}
+
+SelectOverlay > .option-list--option-highlighted {
+    background: #2c4356;
     color: #9fd8ff;
 }
 

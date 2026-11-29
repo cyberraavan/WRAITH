@@ -75,7 +75,7 @@ PART_CHOICES = [
     ("Everything (all parts)", "all"),
 ]
 RATE_CHOICES = [
-    ("20 req/s (safe default)", 20),
+    ("20 req/s (default)", 20),
     ("50 req/s (fast)", 50),
     ("100 req/s (max)", 100),
 ]
