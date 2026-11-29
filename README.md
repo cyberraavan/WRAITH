@@ -87,12 +87,24 @@ Run WRAITH with no URL to open a full-screen console, built with
 python wraith.py
 ```
 
-Type a domain or IP in the target bar (a scheme is optional; `https://` is
-assumed) and press `Enter` or **EXECUTE**. Choose **Default**, **Quick**
-(`critical` only) or **Everything** from the parts dropdown first if you want.
-A Rules of Engagement prompt shows the target, the selected parts and an
-estimated request count and time; nothing is sent until you confirm it, and a
-domain you've already confirmed in this session is not asked again.
+1. Type a domain or IP in the target bar (a scheme is optional; `https://` is
+   assumed) — for example `example.com` or `127.0.0.1:8080`.
+2. Below it, pick **parts** and **rate**:
+   - **parts**: **Default** (6 parts), **Quick** (`critical` only, fastest), or
+     **Everything** (every downloaded part — the same as the CLI's `-p all`).
+   - **rate**: **20 req/s** (safe default), **50 req/s** (fast), or
+     **100 req/s** (max). The console also adds workers to match, so a higher
+     rate is actually reached instead of just being requested.
+3. Press `Enter` or **EXECUTE**. A Rules of Engagement prompt shows the
+   target, the selected parts and an estimated request count and time for the
+   rate you picked; nothing is sent until you confirm it, and a domain you've
+   already confirmed in this session is not asked again.
+
+**To scan everything as fast as reasonable for the target:** set parts to
+**Everything** and rate to **100 req/s**, then confirm the gate. That is the
+console's equivalent of `python wraith.py <url> -p all -c 100 -r 100` on the
+command line. Only raise the rate as far as your rules of engagement and the
+target allow — a shared or fragile server may not take 100 req/s well.
 
 Results and live progress (requests done, speed, ETA, per-part counts) appear
 as the scan runs, with the same OPS LOG style as the CLI.
@@ -105,10 +117,10 @@ as the scan runs, with the same OPS LOG style as the CLI.
 | `Ctrl+Q` | quit |
 | `Esc` | abort on the Rules of Engagement prompt |
 
-The console always uses the recommended settings: the default 20 req/s rate,
-20+ workers, recursion one level deep, and the default status-code filter. For
-anything more specific — a custom wordlist, extensions, a different rate or
-depth, scriptable JSON output — use the command-line form below.
+The console covers parts, rate and one level of recursion with the default
+status-code filter. For anything more specific — a custom wordlist,
+extensions, a different recursion depth, scriptable JSON output — use the
+command-line form below.
 
 ## Command line
 

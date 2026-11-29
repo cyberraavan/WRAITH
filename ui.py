@@ -45,9 +45,10 @@ VIOLET = "#9b5de5"
 RED = "#ff4d6d"
 AMBER = "#ffd166"
 
-# Bold sans-serif capitals, built from Unicode so the source has no raw
-# multi-byte literals to go stale or get mis-pasted.
-TITLE = "".join(chr(0x1D5D4 + ord(c) - ord("A")) for c in "WRAITH")
+# Plain ASCII, spaced out for a bit of size. Fancy Unicode "bold" letter forms
+# are not in every terminal font and can render with the wrong width, which
+# throws off the frame around them - plain letters are guaranteed monospace.
+TITLE = " ".join("WRAITH")
 GLITCH_CHARS = "▓▒░#@$%&*/\\|<>01"
 SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
 
@@ -69,12 +70,17 @@ BOOT_LINES = [
 ]
 
 PART_CHOICES = [
-    ("Default (critical, secrets, backups, admin, api, common)", "default"),
+    ("Default (6 parts)", "default"),
     ("Quick (critical only)", "quick"),
-    ("Everything downloaded", "all"),
+    ("Everything (all parts)", "all"),
+]
+RATE_CHOICES = [
+    ("20 req/s (safe default)", 20),
+    ("50 req/s (fast)", 50),
+    ("100 req/s (max)", 100),
 ]
 STATUS_STYLE = {2: f"bold {ICE}", 3: f"bold {VIOLET}", 4: f"bold {AMBER}", 5: f"bold {RED}"}
-RATE = 20.0
+RATE = RATE_CHOICES[0][1]
 MAX_DEPTH = 1
 
 
@@ -185,14 +191,15 @@ class AuthGate(ModalScreen[bool]):
 
     BINDINGS = [Binding("escape", "deny", "Abort")]
 
-    def __init__(self, target: str, lanes: Lanes) -> None:
+    def __init__(self, target: str, lanes: Lanes, rate: float) -> None:
         super().__init__()
         self.target_url = target
         self.lanes = lanes
+        self.rate = rate
 
     def compose(self) -> ComposeResult:
         total = sum(len(v) for v in self.lanes.values())
-        minutes = total / RATE / 60
+        minutes = total / self.rate / 60
         breakdown = ", ".join(f"{name} ({len(paths)})" for name, paths in self.lanes.items())
         with Vertical(id="gate"):
             yield Label("[ RULES OF ENGAGEMENT ]", id="gate-title")
@@ -204,7 +211,7 @@ class AuthGate(ModalScreen[bool]):
                     (f"parts   {breakdown}\n", ICE),
                     (
                         f"This sends at least {total} ordinary GET requests, about {minutes:.1f} min at "
-                        f"{RATE:g} req/s. Redirects are shown, never followed.\n\n",
+                        f"{self.rate:g} req/s. Redirects are shown, never followed.\n\n",
                         ICE,
                     ),
                     ("Confirm this domain is inside an authorized engagement scope.", f"bold {AMBER}"),
@@ -251,8 +258,12 @@ class Wraith(App):
         with Horizontal(id="command"):
             yield Static("root@wraith:~#", id="prompt")
             yield Input(placeholder="target domain  (e.g. example.com)", id="target")
-            yield Select(PART_CHOICES, value="default", allow_blank=False, id="parts")
             yield Button("EXECUTE", id="execute")
+        with Horizontal(id="options"):
+            yield Static("parts", classes="option-label")
+            yield Select(PART_CHOICES, value="default", allow_blank=False, id="parts")
+            yield Static("rate", classes="option-label")
+            yield Select(RATE_CHOICES, value=RATE, allow_blank=False, id="rate")
         yield Static(id="status")
         with Horizontal(id="main"):
             yield DataTable(id="results", cursor_type="row")
@@ -302,6 +313,7 @@ class Wraith(App):
     def request_scan(self, event) -> None:
         raw = self.query_one("#target", Input).value
         choice = self.query_one("#parts", Select).value
+        rate = self.query_one("#rate", Select).value
         try:
             url = normalize_target(raw)
         except ValueError as exc:
@@ -316,32 +328,33 @@ class Wraith(App):
             self.log_line("[!] no wordlist entries available", f"bold {RED}")
             return
         if url in self.authorized:
-            self.start_scan(url, lanes)
+            self.start_scan(url, lanes, rate)
             return
 
         def on_gate(confirmed: bool | None) -> None:
             if confirmed:
                 self.authorized.add(url)
                 self.log_line(f"[+] scope confirmed for {url}", ICE)
-                self.start_scan(url, lanes)
+                self.start_scan(url, lanes, rate)
             else:
                 self.log_line("[-] aborted: target not confirmed in scope", AMBER)
 
-        self.push_screen(AuthGate(url, lanes), on_gate)
+        self.push_screen(AuthGate(url, lanes, rate), on_gate)
 
-    def start_scan(self, url: str, lanes: Lanes) -> None:
+    def start_scan(self, url: str, lanes: Lanes, rate: float) -> None:
         self.current_target = url
         self.hits = []
         self.progress_text = ""
         self.query_one("#results", DataTable).clear()
-        self.run_scan(url, lanes)
+        self.run_scan(url, lanes, rate)
 
     @work(exclusive=True, group="scan")
-    async def run_scan(self, url: str, lanes: Lanes) -> None:
+    async def run_scan(self, url: str, lanes: Lanes, rate: float) -> None:
         self.scan_active = True
         started = time.monotonic()
         self.log_line(f"[*] target acquired: {url}", f"bold {RED}")
-        workers = max(20, len(lanes))
+        # Enough workers to actually sustain the chosen rate, not just one per part.
+        workers = max(20, len(lanes), int(rate))
 
         def report(hit: Hit) -> None:
             self.hits.append(hit)
@@ -358,7 +371,7 @@ class Wraith(App):
             follow_redirects=False,
             limits=httpx.Limits(max_connections=workers, max_keepalive_connections=workers),
         ) as client:
-            scanner = Scanner(client, RATE, parse_status(DEFAULT_STATUS))
+            scanner = Scanner(client, rate, parse_status(DEFAULT_STATUS))
             scanner.max_errors = max(MAX_CONSECUTIVE_ERRORS, 2 * workers)
             self.scanner = scanner
             pending, seen = [(url, 0)], {url}
