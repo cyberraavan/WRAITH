@@ -243,11 +243,13 @@ class Scanner:
             raise Abort(f"could not get a baseline response from {base}")
         return found
 
-    async def scan_directory(self, base: str, lanes: Lanes, workers: int, report) -> list[str]:
+    async def scan_directory(self, base: str, lanes: Lanes, workers: int, report, on_progress=None) -> list[str]:
         """Scan one directory and return the subdirectories that were found.
 
         Each worker is assigned a home part so all parts progress side by side.
         When its part is finished, it helps with the part that has the most left.
+        on_progress(done, total, speed, active), if given, replaces the default
+        stderr progress line (the UI console uses this to drive its own display).
         """
         suffixes = sorted({suffix for paths in lanes.values() for _, suffix in paths})
         baseline = {s: await self.baselines(base, s) for s in suffixes}
@@ -283,6 +285,10 @@ class Scanner:
                 await asyncio.sleep(PROGRESS_SECONDS)
                 left = sum(map(len, queues.values()))
                 speed = (total - left) / (loop.time() - started)
+                if on_progress:
+                    active = {n: (len(lanes[n]) - len(queues[n]), len(lanes[n])) for n in names if queues[n]}
+                    on_progress(total - left, total, speed, active)
+                    continue
                 eta = f"{left / speed / 60:.1f} min left" if speed else "waiting"
                 active = " ".join(f"{n}:{len(lanes[n]) - len(queues[n])}/{len(lanes[n])}" for n in names if queues[n])
                 print(f"[~] {total - left}/{total} {speed:.0f} paths/s, {eta} | {active}", file=sys.stderr, flush=True)
@@ -338,7 +344,9 @@ def positive(kind):
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(prog="wraith", description=__doc__)
-    parser.add_argument("url", help="base URL, for example https://example.com/")
+    parser.add_argument(
+        "url", nargs="?", help="base URL, for example https://example.com/. Omit to open the console."
+    )
     parser.add_argument("-w", "--wordlist", type=Path, action="append", help="your own list, repeat for several")
     parser.add_argument("-p", "--parts", help=f"downloaded parts, or 'all' (default: {','.join(DEFAULT_PARTS)})")
     parser.add_argument("-x", "--extensions", default="", help="comma separated, for example php,txt,bak")
@@ -351,6 +359,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("-k", "--insecure", action="store_true", help="skip TLS certificate verification")
     parser.add_argument("--authorized", action="store_true", help="confirm you may test this target, skips the prompt")
     args = parser.parse_args(argv)
+    if args.url is None:
+        return args
 
     parts = urlsplit(args.url)
     if parts.scheme not in ("http", "https") or not parts.hostname or parts.query or parts.fragment:
@@ -365,6 +375,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
+    if args.url is None:
+        from ui import run_ui  # imports textual only when the console is actually used
+
+        return run_ui()
     extensions = [e.strip().lstrip(".") for e in args.extensions.split(",") if e.strip()]
     try:
         lanes = build_lanes(select_sources(args), extensions)

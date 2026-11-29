@@ -1,0 +1,208 @@
+/* WRAITH // pale ice on black, violet static, crimson warnings */
+
+Screen {
+    background: #000000;
+    color: #9fd8ff;
+}
+
+* {
+    scrollbar-background: #000000;
+    scrollbar-color: #2c4356;
+    scrollbar-color-hover: #9fd8ff;
+    scrollbar-color-active: #ff4d6d;
+    scrollbar-size-vertical: 1;
+}
+
+Center {
+    height: auto;
+}
+
+#banner {
+    width: auto;
+    padding-top: 1;
+}
+
+#credit {
+    width: 100%;
+    height: 1;
+    text-align: center;
+}
+
+#tagline {
+    width: 100%;
+    height: 1;
+    text-align: center;
+    margin-bottom: 1;
+}
+
+/* ---------------------------------------------------------- command bar */
+
+#command {
+    height: 3;
+    padding: 0 1;
+}
+
+#prompt {
+    width: auto;
+    height: 3;
+    content-align: left middle;
+    color: #ff4d6d;
+    text-style: bold;
+    padding-right: 1;
+}
+
+#target {
+    width: 1fr;
+}
+
+#parts {
+    width: 50;
+    margin-left: 1;
+}
+
+Input {
+    background: #000000;
+    color: #9fd8ff;
+    border: tall #2c4356;
+}
+
+Input:focus {
+    border: tall #ff4d6d;
+}
+
+Input > .input--placeholder {
+    color: #2c4356;
+}
+
+Input > .input--cursor {
+    background: #9fd8ff;
+    color: #000000;
+}
+
+Select {
+    background: #000000;
+    border: tall #2c4356;
+    color: #9fd8ff;
+}
+
+Button {
+    min-width: 12;
+    background: #10131a;
+    color: #9fd8ff;
+    border: tall #9fd8ff;
+    text-style: bold;
+}
+
+Button:hover {
+    background: #ff4d6d;
+    color: #000000;
+    border: tall #ff4d6d;
+}
+
+Button:focus {
+    text-style: bold reverse;
+}
+
+#execute {
+    margin-left: 1;
+}
+
+#status {
+    height: 1;
+    margin-top: 1;
+    padding: 0 1;
+    background: #10131a;
+}
+
+/* --------------------------------------------------------------- panels */
+
+#main {
+    height: 1fr;
+    padding: 0 1;
+}
+
+#results {
+    width: 2fr;
+    height: 1fr;
+    border: round #2c4356;
+    border-title-color: #ff4d6d;
+    border-title-style: bold;
+}
+
+#opslog {
+    width: 1fr;
+    min-width: 34;
+    height: 1fr;
+    background: #000000;
+    border: round #2c4356;
+    border-title-color: #ff4d6d;
+    border-title-style: bold;
+    padding: 0 1;
+}
+
+DataTable {
+    height: 1fr;
+    background: #000000;
+    color: #9fd8ff;
+}
+
+DataTable > .datatable--header {
+    background: #10131a;
+    color: #ff4d6d;
+    text-style: bold;
+}
+
+DataTable > .datatable--cursor {
+    background: #9fd8ff;
+    color: #000000;
+}
+
+DataTable > .datatable--hover {
+    background: #16202b;
+}
+
+Footer {
+    background: #10131a;
+}
+
+/* ------------------------------------------------------- scope gate */
+
+AuthGate {
+    align: center middle;
+    background: #000000 85%;
+}
+
+#gate {
+    width: 72;
+    height: auto;
+    padding: 1 2;
+    background: #05070a;
+    border: heavy #ff4d6d;
+}
+
+#gate-title {
+    width: 100%;
+    text-align: center;
+    color: #ff4d6d;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#gate-body {
+    margin-bottom: 1;
+}
+
+#gate-buttons {
+    height: auto;
+    align: center middle;
+}
+
+#gate-buttons Button {
+    margin: 0 2;
+}
+
+#gate-yes {
+    border: tall #ff4d6d;
+    color: #ff4d6d;
+    background: #1a0510;
+}
