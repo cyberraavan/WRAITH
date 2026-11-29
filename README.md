@@ -1,7 +1,9 @@
 # WRAITH
 
-Web content discovery (DirBuster style) for **authorized** security testing.
-It requests each path in a wordlist and shows the ones that exist.
+Web content discovery for **authorized** security testing.
+It requests each path in a wordlist and shows the ones that exist. Run it as a
+full-screen console where you just type a domain, or as a scriptable
+command-line tool.
 
 **Only scan systems you own or have written permission to test.**
 
@@ -76,7 +78,39 @@ There is always at least one worker per part.
 only help when the server responds too slowly for the current ones to reach that
 rate. Raise `-r` only as far as your rules of engagement and the target allow.
 
-## Usage
+## Console
+
+Run WRAITH with no URL to open a full-screen console, built with
+[Textual](https://textual.textualize.io/):
+
+```sh
+python wraith.py
+```
+
+Type a domain or IP in the target bar (a scheme is optional; `https://` is
+assumed) and press `Enter` or **EXECUTE**. Choose **Default**, **Quick**
+(`critical` only) or **Everything** from the parts dropdown first if you want.
+A Rules of Engagement prompt shows the target, the selected parts and an
+estimated request count and time; nothing is sent until you confirm it, and a
+domain you've already confirmed in this session is not asked again.
+
+Results and live progress (requests done, speed, ETA, per-part counts) appear
+as the scan runs, with the same OPS LOG style as the CLI.
+
+| Key | Action |
+|---|---|
+| `Enter` | run the scan on the target in the input |
+| `Ctrl+S` | save a JSON report to `reports/` |
+| `Ctrl+L` | clear the ops log |
+| `Ctrl+Q` | quit |
+| `Esc` | abort on the Rules of Engagement prompt |
+
+The console always uses the recommended settings: the default 20 req/s rate,
+20+ workers, recursion one level deep, and the default status-code filter. For
+anything more specific — a custom wordlist, extensions, a different rate or
+depth, scriptable JSON output — use the command-line form below.
+
+## Command line
 
 ```sh
 python wraith.py https://target/                     # the default parts
@@ -116,3 +150,15 @@ If no parts are present, the small `wordlists/starter.txt` list is used.
 - **Rate limits.** On HTTP 429 it pauses and retries, and tells you how many
   paths could not be checked.
 - It stops after repeated failures in a row (25, or twice the worker count if higher).
+
+## Files
+
+| File | What it is |
+|---|---|
+| `wraith.py` | the scanner and the command-line entry point |
+| `ui.py` | the Textual console (`python wraith.py` with no URL) |
+| `wraith.tcss` | the console's colour theme |
+| `fetch_wordlists.py` | downloads and rebuilds `wordlists/` |
+| `wordlists/` | the parts, plus `manifest.json` and the small `starter.txt` |
+| `wraith-wordlist.txt` | all parts combined, one heading per part |
+| `CREDITS.md` | wordlist sources and their authors |
