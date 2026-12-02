@@ -5,8 +5,10 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import hashlib
 import json
+import os
 import re
 import secrets
 import sys
@@ -303,6 +305,26 @@ class Scanner:
         return directories
 
 
+HUB_URL = os.environ.get("COVEN_HUB_URL")
+HUB_TOKEN = os.environ.get("COVEN_HUB_TOKEN")
+
+
+async def _push_hub(client: httpx.AsyncClient, path: str, payload: dict) -> None:
+    """Optionally mirror a result to COVEN's local hub, in real time, in
+    addition to the normal -o file this tool already writes. A complete
+    no-op unless COVEN itself set COVEN_HUB_URL/COVEN_HUB_TOKEN for this
+    process; WRAITH works exactly as before when run on its own. The hub
+    being slow, offline, or gone mid-scan must never fail or stall the scan
+    itself, so failures here are swallowed.
+    """
+    if not HUB_URL:
+        return
+    with contextlib.suppress(httpx.HTTPError, asyncio.TimeoutError):
+        await client.post(
+            f"{HUB_URL}{path}", json=payload, headers={"Authorization": f"Bearer {HUB_TOKEN}"}, timeout=2.0
+        )
+
+
 def make_client(timeout: float, insecure: bool, proxy: str | None, workers: int) -> httpx.AsyncClient:
     return httpx.AsyncClient(
         headers={"User-Agent": USER_AGENT},
@@ -315,15 +337,22 @@ def make_client(timeout: float, insecure: bool, proxy: str | None, workers: int)
 
 
 async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanner:
-    def report(hit: Hit) -> None:
-        hits.append(hit)
-        arrow = f" -> {hit.location}" if hit.location else ""
-        print(printable(f"{hit.status}  {hit.size:>8}  {hit.part:<12} {hit.url}{arrow}"), flush=True)
-
     # At least one worker for every part.
     workers = max(args.concurrency, len(lanes))
     # Redirects are reported, never followed, so the scan cannot leave the target.
     async with make_client(args.timeout, args.insecure, args.proxy, workers) as client:
+        hub_pushes: list[asyncio.Task] = []
+
+        def report(hit: Hit) -> None:
+            hits.append(hit)
+            arrow = f" -> {hit.location}" if hit.location else ""
+            print(printable(f"{hit.status}  {hit.size:>8}  {hit.part:<12} {hit.url}{arrow}"), flush=True)
+            if HUB_URL:
+                payload = {"target": args.url, "tool": "wraith", "url": hit.url, "status": hit.status}
+                # Fire-and-forget would risk the process exiting before the
+                # request is sent; track it so we can wait for it below instead.
+                hub_pushes.append(asyncio.create_task(_push_hub(client, "/api/urls", payload)))
+
         scanner = Scanner(client, args.rate, parse_status(args.status))
         scanner.max_errors = max(MAX_CONSECUTIVE_ERRORS, 2 * workers)
         pending, seen = [(args.url, 0)], {args.url}
@@ -334,6 +363,8 @@ async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanne
                 if depth < args.depth and directory not in seen:
                     seen.add(directory)
                     pending.append((directory, depth + 1))
+        if hub_pushes:
+            await asyncio.gather(*hub_pushes)
     return scanner
 
 
