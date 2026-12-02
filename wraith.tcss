@@ -22,6 +22,12 @@ Center {
     padding-top: 1;
 }
 
+#subbrand {
+    width: 100%;
+    height: 1;
+    text-align: center;
+}
+
 #credit {
     width: 100%;
     height: 1;

@@ -232,7 +232,7 @@ class AuthGate(ModalScreen[bool]):
 
 
 class Wraith(App):
-    TITLE = "WRAITH"
+    TITLE = "WRAITH — content & dir enum"
     CSS_PATH = "wraith.tcss"
     BINDINGS = [
         Binding("ctrl+s", "save_report", "Save report", priority=True),
@@ -253,6 +253,7 @@ class Wraith(App):
     def compose(self) -> ComposeResult:
         with Center():
             yield Banner(id="banner")
+        yield Static(Text("content & dir enum", style=DIM), id="subbrand")
         yield Static(Text.assemble(("made by ", DIM), ("CyberRaavan", f"bold {RED}")), id="credit")
         yield Tagline(id="tagline")
         with Horizontal(id="command"):

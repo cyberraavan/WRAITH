@@ -303,6 +303,17 @@ class Scanner:
         return directories
 
 
+def make_client(timeout: float, insecure: bool, proxy: str | None, workers: int) -> httpx.AsyncClient:
+    return httpx.AsyncClient(
+        headers={"User-Agent": USER_AGENT},
+        timeout=timeout,
+        follow_redirects=False,
+        verify=not insecure,
+        proxy=proxy,
+        limits=httpx.Limits(max_connections=workers, max_keepalive_connections=workers),
+    )
+
+
 async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanner:
     def report(hit: Hit) -> None:
         hits.append(hit)
@@ -312,13 +323,7 @@ async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanne
     # At least one worker for every part.
     workers = max(args.concurrency, len(lanes))
     # Redirects are reported, never followed, so the scan cannot leave the target.
-    async with httpx.AsyncClient(
-        headers={"User-Agent": USER_AGENT},
-        timeout=args.timeout,
-        follow_redirects=False,
-        verify=not args.insecure,
-        limits=httpx.Limits(max_connections=workers, max_keepalive_connections=workers),
-    ) as client:
+    async with make_client(args.timeout, args.insecure, args.proxy, workers) as client:
         scanner = Scanner(client, args.rate, parse_status(args.status))
         scanner.max_errors = max(MAX_CONSECUTIVE_ERRORS, 2 * workers)
         pending, seen = [(args.url, 0)], {args.url}
@@ -358,6 +363,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("-o", "--output", type=Path, help="save results as JSON")
     parser.add_argument("-k", "--insecure", action="store_true", help="skip TLS certificate verification")
     parser.add_argument("--authorized", action="store_true", help="confirm you may test this target, skips the prompt")
+    parser.add_argument(
+        "--proxy",
+        help="proxy URL, e.g. http://127.0.0.1:8080 or socks5://127.0.0.1:9050 (for Tor, run it and point "
+        "here; see github.com/cyberraavan/SHROUD to keep its circuit rotating)",
+    )
     args = parser.parse_args(argv)
     if args.url is None:
         return args

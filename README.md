@@ -1,4 +1,4 @@
-# WRAITH
+# WRAITH — content & directory enumeration
 
 Web content discovery for **authorized** security testing.
 It requests each path in a wordlist and shows the ones that exist. Run it as a
@@ -147,8 +147,24 @@ python wraith.py https://target/ -o results.json     # save results
 | `-o` | none | JSON output file |
 | `-k` | off | skip TLS certificate verification |
 | `--authorized` | off | skip the confirmation prompt |
+| `--proxy` | none | route all requests through this proxy |
 
 If no parts are present, the small `wordlists/starter.txt` list is used.
+
+### Using a proxy (including Tor)
+
+`--proxy` takes any URL `httpx` understands: `http://127.0.0.1:8080` (Burp,
+for example) or `socks5://127.0.0.1:9050` (a running Tor instance). WRAITH
+only ever sends its requests through that one proxy; it does not rotate or
+manage the proxy itself.
+
+To keep a Tor circuit rotating (a fresh exit IP every so often) while WRAITH
+runs, run [SHROUD](https://github.com/cyberraavan/SHROUD) alongside Tor and
+point `--proxy` at Tor directly (`socks5://127.0.0.1:9050`) - SHROUD and
+WRAITH don't talk to each other, SHROUD just keeps signalling Tor to rotate.
+Note that Tor's exit IPs are a well-known, widely published list; many WAFs
+block them outright, so this is not a reliable way to get past a WAF that
+already blocks Tor itself.
 
 ## Behaviour
 
