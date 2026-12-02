@@ -307,6 +307,12 @@ class Scanner:
 
 HUB_URL = os.environ.get("COVEN_HUB_URL")
 HUB_TOKEN = os.environ.get("COVEN_HUB_TOKEN")
+# Set only by COVEN when this run is one step of a chain, so the hub push can
+# be tagged with the chain's own target identity instead of this process's -
+# WRAITH's own target is always the same URL anyway, but BANSHEE/REAPER need
+# this (see their copies of this constant) and WRAITH matches them for
+# consistency.
+HUB_TARGET = os.environ.get("COVEN_HUB_TARGET")
 
 
 async def _push_hub(client: httpx.AsyncClient, path: str, payload: dict) -> None:
@@ -348,7 +354,7 @@ async def run(args: argparse.Namespace, lanes: Lanes, hits: list[Hit]) -> Scanne
             arrow = f" -> {hit.location}" if hit.location else ""
             print(printable(f"{hit.status}  {hit.size:>8}  {hit.part:<12} {hit.url}{arrow}"), flush=True)
             if HUB_URL:
-                payload = {"target": args.url, "tool": "wraith", "url": hit.url, "status": hit.status}
+                payload = {"target": HUB_TARGET or args.url, "tool": "wraith", "url": hit.url, "status": hit.status}
                 # Fire-and-forget would risk the process exiting before the
                 # request is sent; track it so we can wait for it below instead.
                 hub_pushes.append(asyncio.create_task(_push_hub(client, "/api/urls", payload)))
